@@ -1,0 +1,20 @@
+{
+  "HUMAN-PDF-FONT": {
+    "title": "Blank invoice PDFs for non-Latin company names",
+    "symptoms": "invoice pdf blank empty download characters company name polish chinese cyrillic font",
+    "fix": "Known rendering bug in the default PDF font, which lacks non-Latin glyphs. Enable Settings > Invoices > Branding > \"Unicode font pack (Noto Sans)\" and regenerate the PDF. Engineering ticket ENG-4412 tracks making it the default.",
+    "expert": "human:maria.billing-lead"
+  },
+  "HUMAN-PRORATION": {
+    "title": "Double charge after a mid-cycle plan upgrade",
+    "symptoms": "upgrade plan mid cycle charged twice double charge proration invoice upgraded",
+    "fix": "Known proration bug when \"Invoice immediately on upgrade\" is on together with a scheduled renewal. Refund the second invoice from Billing > Invoices > Refund, then turn off \"Invoice immediately on upgrade\" for the subscription until fix ENG-4519 ships.",
+    "expert": "human:maria.billing-lead"
+  },
+  "HUMAN-IOS-CACHE": {
+    "title": "iOS app crashes on launch after updating",
+    "symptoms": "ios iphone app crash crashes launch open update updated mobile",
+    "fix": "Version 4.2.0 crashes on launch when an old offline cache from 3.x exists. Ask the customer to update to 4.2.1 from the App Store; if they cannot, delete and reinstall the app (this clears the cache, no data is lost).",
+    "expert": "human:tomek.mobile-lead"
+  }
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "01-title",
+    "kind": "slide",
+    "caption": "FixRelay: shared, human-approved support memory on Meko",
+    "say": "This is FixRelay. If one support agent fixed it yesterday, every agent knows it today. But only after a human has approved the fix."
+  },
+  {
+    "id": "02-problem",
+    "kind": "slide",
+    "caption": "The problem: every agent starts from zero",
+    "say": "Support teams solve the same problems again and again. An AI agent resolves an issue, but the fix stays in that one conversation. The next agent works it out from scratch. That costs tokens, time, and human experts' attention."
+  },
+  {
+    "id": "03-arch",
+    "kind": "dash",
+    "hash": "meko:T-014",
+    "focus": "arch",
+    "caption": "Five roles, one Meko datapack",
+    "say": "FixRelay has a triage agent, three tier-one agents, a specialist, and a human expert. Every ticket starts with a Meko context search over memory, knowledge and past conversations. A human review gate decides what is allowed into shared memory."
+  },
+  {
+    "id": "04-meko",
+    "kind": "slide",
+    "caption": "Every part of Meko's context, in one loop",
+    "say": "Approved fixes are saved with memory add, and full resolution reports are stored as artifacts. Product docs live in the knowledge base. Each agent writes its own conversation trace. Rejected proposals go to a separate review datapack, and fixes that keep getting reused are promoted to Learnings."
+  },
+  {
+    "id": "05-run",
+    "kind": "terminal",
+    "caption": "One command runs the benchmark against a real Meko",
+    "say": "One command runs thirty six synthetic tickets, with ten issue types and twenty six repeats, through three modes: no memory, siloed memory per agent, and Meko shared memory. The same agents, the same tickets."
+  },
+  {
+    "id": "06-nomem",
+    "kind": "dash",
+    "hash": "no-memory:T-013",
+    "focus": "ticketsSec",
+    "caption": "Without shared memory: humans are asked again and again",
+    "say": "Without memory, every repeat ticket is solved from scratch. Red tiles are tickets that needed a human expert. The same three undocumented issues reach a human twelve times."
+  },
+  {
+    "id": "07-meko",
+    "kind": "dash",
+    "hash": "meko:T-013",
+    "focus": "ticketsSec",
+    "caption": "With Meko: each issue is solved once, then reused",
+    "say": "With Meko, each issue is solved once. After that, every repeat is green: an agent reuses an approved fix. Twenty two of the twenty six reuses were learned by a different agent."
+  },
+  {
+    "id": "08-reject",
+    "kind": "dash",
+    "hash": "meko:T-005",
+    "focus": "traceSec",
+    "caption": "Human in the loop: a wrong fix never enters shared memory",
+    "say": "Here is the safety story. On ticket five, a tier-one agent finds a misleading help article about duplicate charges. The human lead rejects it. The rejection is logged in the review datapack, the specialist checks the logs, and a human expert writes the real fix. Only that approved fix is saved to memory."
+  },
+  {
+    "id": "09-reuse",
+    "kind": "dash",
+    "hash": "meko:T-013",
+    "focus": "traceSec",
+    "caption": "Cross-agent reuse, with a decision trace",
+    "say": "Eight tickets later, a different agent, Ava, gets the same problem in other words. Context search returns the approved fix, she checks that the symptoms match, and replies in two model calls. No human needed. The trace shows exactly which memory she reused and who learned it."
+  },
+  {
+    "id": "10-promote",
+    "kind": "dash",
+    "hash": "meko:T-025",
+    "focus": "traceSec",
+    "caption": "Fixes reused twice are promoted to shared knowledge",
+    "say": "When a fix has been reused twice, the lead promotes it into Learnings, so it becomes knowledge for the whole team. Later tickets find it in the knowledge bucket."
+  },
+  {
+    "id": "11-results",
+    "kind": "dash",
+    "hash": "meko:T-014",
+    "focus": "kpis",
+    "caption": "Results: 73% fewer tokens, 12 → 3 human escalations",
+    "say": "The results. Seventy three percent fewer tokens than no memory, and repeat tickets drop from about three and a half thousand tokens to under eight hundred. Human escalations fall from twelve to three, and human minutes from two hundred ninety two to seventy six. Accuracy stays at one hundred percent."
+  },
+  {
+    "id": "12-ledger",
+    "kind": "dash",
+    "hash": "meko:T-014",
+    "focus": "ledgerSec",
+    "caption": "The shared memory ledger: who learned what, who reused it",
+    "say": "The ledger shows what the agents learned together: who learned each fix, who approved it, who reused it, and which fixes were promoted."
+  },
+  {
+    "id": "13-close",
+    "kind": "slide",
+    "caption": "Open source · runs on local Meko or Meko Cloud · MIT licensed",
+    "say": "FixRelay is open source. It runs on the open source Meko or on Meko Cloud, with an offline reasoner or any OpenAI compatible model. Every fix is learned once, approved by a human, and shared with every agent."
+  }
+]

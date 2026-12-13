@@ -1,0 +1,8 @@
+node_modules/
+tools/video/node_modules/
+tools/video/build/
+scratch/
+results/*
+!results/20261213-final/
+.env
+*.log

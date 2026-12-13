@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:radial-gradient(1200px 700px at 20% 10%,#16244a,#0b1020);color:#e7ecf7;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.s{display:none;padding:120px 140px;height:1080px;box-sizing:border-box}.s.on{display:block}
+h1{font-size:96px;margin:0 0 20px;letter-spacing:-2px}h1 b{color:#5eead4}h2{font-size:64px;margin:0 0 40px;letter-spacing:-1px}
+p.t{font-size:40px;color:#c7d0e6;max-width:1500px;line-height:1.35}.k{color:#5eead4}
+ul{font-size:36px;line-height:1.6;color:#c7d0e6;padding-left:40px}li b{color:#e7ecf7}code{font-family:ui-monospace,Menlo,monospace;color:#5eead4;font-size:.9em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;font-size:32px;color:#c7d0e6}.grid div{background:#131a2e;border:1px solid #26314f;border-radius:18px;padding:22px 28px}.grid b{display:block;color:#e7ecf7;margin-bottom:6px}
+.foot{position:absolute;bottom:70px;left:140px;font-size:28px;color:#93a0bd}
+pre{background:#05070f;border:1px solid #26314f;border-radius:16px;padding:30px 36px;font-size:21px;line-height:1.45;color:#d1fae5;white-space:pre;margin:0}
+.big{display:flex;gap:40px;margin-top:50px}.big div{flex:1;background:#131a2e;border:1px solid #26314f;border-radius:20px;padding:28px}.big .v{font-size:72px;font-weight:700;color:#5eead4}.big .l{font-size:28px;color:#93a0bd}
+</style></head><body>
+<div class="s" id="01-title"><div style="margin-top:170px"><h1>Fix<b>Relay</b></h1><p class="t">If one agent fixed it yesterday, <span class="k">every agent knows it today</span>, once a human approved the fix.</p><p class="t" style="font-size:32px;color:#93a0bd;margin-top:60px">A multi-agent support desk with collective memory on Meko · ContextCon: Remember Everything · Agentic support theme</p></div></div>
+<div class="s" id="02-problem"><h2>Support agents start from zero</h2><ul><li>An agent resolves an issue, but <b>the fix stays in one conversation</b></li><li>The next agent, or the same one in a new session, <b>works it out again</b></li><li>Fixes from human experts stay in their heads or in scattered docs</li><li>Result: <b>repeated tokens, repeated escalations, inconsistent answers</b></li></ul><p class="t" style="margin-top:50px">Goal: <span class="k">every resolved ticket makes every agent smarter</span>, safely.</p></div>
+<div class="s" id="04-meko"><h2>Meko at the core</h2><div class="grid">
+<div><b>context_search</b>Triage searches memory, knowledge and past conversations in one call</div>
+<div><b>memory_add</b>Only human-approved fixes become shared memory</div>
+<div><b>Knowledge base</b>Product docs uploaded once, searched by chunk, not stuffed into the prompt</div>
+<div><b>Conversations + traces</b>Each agent writes its own thread with reasoning and plan</div>
+<div><b>Artifacts</b>Full resolution reports handed to the next agent with <code>artifact_put</code></div>
+<div><b>Learnings</b>Fixes reused twice are promoted with <code>memory_promote</code></div>
+<div><b>Separate datapacks</b>Rejected proposals live in a review datapack, never in shared memory</div>
+<div><b>datapack_metrics</b>Token savings and relevance, read back from Meko</div></div></div>
+<div class="s" id="05-run"><h2 style="font-size:52px;margin-bottom:28px">npm run demo: 36 tickets × 3 memory modes</h2><pre>$ npm run demo
+FixRelay run 20261213-final: 36 tickets, 26 documented fixes, reasoner=offline-deterministic
+
+== mode: meko ==
+  knowledge base: uploaded developer.md
+  knowledge base: uploaded identity-email.md
+  knowledge base: uploaded payments.md
+  T-001 tier1-ava  tier1-kb   KB-3DS-WINDOW      ok  tokens=535
+  T-002 tier1-ben  tier1-kb   KB-WEBHOOK-SECRET  ok  tokens=777
+  T-003 tier1-chen human      HUMAN-PDF-FONT     ok  tokens=1255
+  T-004 tier1-ava  tier1-kb   KB-API-BATCH       ok  tokens=816
+  T-005 tier1-ben  human      HUMAN-PRORATION    ok  tokens=1243
+  T-006 tier1-chen tier1-kb   KB-SSO-SKEW        ok  tokens=1215
+  T-007 tier1-ava  reused     KB-3DS-WINDOW      ok  tokens=989 reused from tier1-ava (T-001) via memory
+  T-008 tier1-ben  tier1-kb   KB-EMAIL-DKIM      ok  tokens=970
+  T-009 tier1-chen human      HUMAN-IOS-CACHE    ok  tokens=5303
+  T-010 tier1-ava  tier1-kb   KB-CSV-TZ          ok  tokens=991
+  T-011 tier1-ben  tier1-kb   KB-VAT-REVERSE     ok  tokens=1161
+  T-012 tier1-chen reused     KB-WEBHOOK-SECRET  ok  tokens=981 reused from tier1-ben (T-002) via memory
+  T-013 tier1-ava  reused     HUMAN-PRORATION    ok  tokens=986 reused from specialist-sam (T-005) via memory
+  T-014 tier1-ben  reused     KB-3DS-WINDOW      ok  tokens=974 reused from tier1-ava (T-001) via memory
+  T-015 tier1-chen reused     HUMAN-PDF-FONT     ok  tokens=870 reused from specialist-sam (T-003) via memory
+  ...
+
+| Mode      | Tokens total | Repeat-ticket tokens | Human escalations | Human minutes | Accuracy |
+| no-memory |      128,116 |                 3592 |                12 |           292 |     100% |
+| silo      |      108,745 |                 2772 |                 7 |           182 |     100% |
+| meko      |       34,191 |                  766 |                 3 |            76 |     100% |</pre></div>
+<div class="s" id="13-close"><h1 style="font-size:84px">Learn once. <b>Approve once.</b> Share with every agent.</h1>
+<div class="big"><div><div class="v">−73%</div><div class="l">LLM tokens vs no memory</div></div><div><div class="v">12 → 3</div><div class="l">human expert escalations</div></div><div><div class="v">22 / 26</div><div class="l">reuses learned by another agent</div></div><div><div class="v">100%</div><div class="l">accuracy in every mode</div></div></div>
+<p class="t" style="font-size:32px;margin-top:60px">Open source (MIT) · Node.js, no dependencies · runs on open-source Meko or Meko Cloud · offline reasoner or any OpenAI-compatible model</p></div>
+<script>const id=new URLSearchParams(location.search).get("s")||location.hash.slice(1);document.getElementById(id).classList.add("on");</script>
+</body></html>

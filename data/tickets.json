@@ -1,0 +1,218 @@
+[
+  {
+    "id": "T-001",
+    "truthFixId": "KB-3DS-WINDOW",
+    "text": "Customers in Germany say card checkout fails right after the bank verification popup appears.",
+    "logs": "gateway: ERR_3DS_CHALLENGE_TIMEOUT after 60s issuer=DE-COMMERZ sca=required"
+  },
+  {
+    "id": "T-002",
+    "truthFixId": "KB-WEBHOOK-SECRET",
+    "text": "Since yesterday all our webhooks are rejected by our server with signature mismatch.",
+    "logs": "webhook delivery: 400 from endpoint; signing secret rotated 2026-12-01; verify=fail"
+  },
+  {
+    "id": "T-003",
+    "truthFixId": "HUMAN-PDF-FONT",
+    "text": "Invoice PDF downloads are completely blank for our customer whose company name is in Polish characters.",
+    "logs": "pdf-render: glyph missing for U+0141, U+017B; font=Helvetica-Base"
+  },
+  {
+    "id": "T-004",
+    "truthFixId": "KB-API-BATCH",
+    "text": "Our nightly bulk sync of customers keeps getting 429 Too Many Requests.",
+    "logs": "api: 429 rate_limited key=sk_live_*** rps=340 limit=100"
+  },
+  {
+    "id": "T-005",
+    "truthFixId": "HUMAN-PRORATION",
+    "text": "A customer upgraded their plan mid cycle and was charged twice for the same month.",
+    "logs": "billing: invoice INV-881 (renewal) + INV-882 (upgrade immediate) same period; proration=on"
+  },
+  {
+    "id": "T-006",
+    "truthFixId": "KB-SSO-SKEW",
+    "text": "Our team is stuck in a redirect loop when they sign in with Okta SSO.",
+    "logs": "sso: SAML assertion rejected: NotOnOrAfter expired; idp clock +4m12s"
+  },
+  {
+    "id": "T-007",
+    "truthFixId": "KB-3DS-WINDOW",
+    "text": "Payments from French cards fail at the 3D Secure step, the bank challenge seems to time out.",
+    "logs": "gateway: ERR_3DS_CHALLENGE_TIMEOUT after 60s issuer=FR-BNP sca=required"
+  },
+  {
+    "id": "T-008",
+    "truthFixId": "KB-EMAIL-DKIM",
+    "text": "Our customers tell us the payment receipts end up in their spam folder.",
+    "logs": "email: receipts from billing@acme.io; dkim=none spf=softfail"
+  },
+  {
+    "id": "T-009",
+    "truthFixId": "HUMAN-IOS-CACHE",
+    "text": "The iPhone app crashes immediately when I open it after the latest update.",
+    "logs": "mobile: iOS 18.2 crash on launch v4.2.0 OfflineCacheMigrator nil"
+  },
+  {
+    "id": "T-010",
+    "truthFixId": "KB-CSV-TZ",
+    "text": "When we import our CSV of subscriptions all the start dates are one day earlier.",
+    "logs": "import: date '2026-12-05' parsed 2026-12-05T00:00Z shown 2026-12-04 tz=America/New_York"
+  },
+  {
+    "id": "T-011",
+    "truthFixId": "KB-VAT-REVERSE",
+    "text": "VAT is missing on invoices for our business customers in the EU.",
+    "logs": "tax: customer cus_88 vat_id=null b2b=false reverse_charge=off"
+  },
+  {
+    "id": "T-012",
+    "truthFixId": "KB-WEBHOOK-SECRET",
+    "text": "Webhook events fail with invalid signature since we rotated the endpoint secret.",
+    "logs": "webhook delivery: 400 from endpoint; signing secret rotated 2026-12-03; verify=fail"
+  },
+  {
+    "id": "T-013",
+    "truthFixId": "HUMAN-PRORATION",
+    "text": "We upgraded to the Pro plan and now we were charged twice this month.",
+    "logs": "billing: invoice INV-913 (renewal) + INV-914 (upgrade immediate) same period; proration=on"
+  },
+  {
+    "id": "T-014",
+    "truthFixId": "KB-3DS-WINDOW",
+    "text": "EU customers cannot complete card checkout, it fails during verification with the bank.",
+    "logs": "gateway: ERR_3DS_CHALLENGE_TIMEOUT after 60s issuer=NL-ING sca=required"
+  },
+  {
+    "id": "T-015",
+    "truthFixId": "HUMAN-PDF-FONT",
+    "text": "Our invoice PDF is empty when the company name has Cyrillic characters.",
+    "logs": "pdf-render: glyph missing for U+0416; font=Helvetica-Base"
+  },
+  {
+    "id": "T-016",
+    "truthFixId": "KB-API-BATCH",
+    "text": "Importing customers through the API is throttled with HTTP 429 rate limit errors.",
+    "logs": "api: 429 rate_limited key=sk_live_*** rps=210 limit=100"
+  },
+  {
+    "id": "T-017",
+    "truthFixId": "KB-SSO-SKEW",
+    "text": "Signing in through Azure SAML SSO keeps redirecting back to the login page.",
+    "logs": "sso: SAML assertion rejected: NotOnOrAfter expired; idp clock -3m40s"
+  },
+  {
+    "id": "T-018",
+    "truthFixId": "HUMAN-IOS-CACHE",
+    "text": "Mobile app on iOS crashes at launch since it updated last night.",
+    "logs": "mobile: iOS 18.1 crash on launch v4.2.0 OfflineCacheMigrator nil"
+  },
+  {
+    "id": "T-019",
+    "truthFixId": "KB-EMAIL-DKIM",
+    "text": "Email receipts are not delivered and go to junk for most of our customers.",
+    "logs": "email: receipts from no-reply@shopfast.pl; dkim=none spf=none"
+  },
+  {
+    "id": "T-020",
+    "truthFixId": "KB-CSV-TZ",
+    "text": "Dates in our spreadsheet upload are shifted one day after the CSV import.",
+    "logs": "import: date '2026-11-30' parsed 2026-11-30T00:00Z shown 2026-11-29 tz=America/Chicago"
+  },
+  {
+    "id": "T-021",
+    "truthFixId": "HUMAN-PRORATION",
+    "text": "Customer says they were double charged after upgrading the plan in the middle of the billing cycle.",
+    "logs": "billing: invoice INV-990 (renewal) + INV-991 (upgrade immediate) same period; proration=on"
+  },
+  {
+    "id": "T-022",
+    "truthFixId": "KB-VAT-REVERSE",
+    "text": "Our invoices to a Spanish B2B customer show no VAT and no reverse charge note.",
+    "logs": "tax: customer cus_102 vat_id=null b2b=false reverse_charge=off"
+  },
+  {
+    "id": "T-023",
+    "truthFixId": "KB-WEBHOOK-SECRET",
+    "text": "Our endpoint returns 400 for every webhook, signature verification fails after secret rotation.",
+    "logs": "webhook delivery: 400 from endpoint; signing secret rotated 2026-12-07; verify=fail"
+  },
+  {
+    "id": "T-024",
+    "truthFixId": "HUMAN-PDF-FONT",
+    "text": "Downloaded invoice PDF is blank, company name contains Chinese characters.",
+    "logs": "pdf-render: glyph missing for U+5317; font=Helvetica-Base"
+  },
+  {
+    "id": "T-025",
+    "truthFixId": "KB-3DS-WINDOW",
+    "text": "Card payments from Italian banks fail with a timeout on the secure verification challenge.",
+    "logs": "gateway: ERR_3DS_CHALLENGE_TIMEOUT after 60s issuer=IT-UNICREDIT sca=required"
+  },
+  {
+    "id": "T-026",
+    "truthFixId": "HUMAN-IOS-CACHE",
+    "text": "After updating the app my iPhone shows a crash every time I try to open it.",
+    "logs": "mobile: iOS 18.2 crash on launch v4.2.0 OfflineCacheMigrator nil"
+  },
+  {
+    "id": "T-027",
+    "truthFixId": "KB-API-BATCH",
+    "text": "Bulk sync of invoices hits the API rate limit and returns too many requests.",
+    "logs": "api: 429 rate_limited key=sk_live_*** rps=150 limit=100"
+  },
+  {
+    "id": "T-028",
+    "truthFixId": "KB-SSO-SKEW",
+    "text": "SSO login loop: users keep getting redirected and never get in, assertion expired.",
+    "logs": "sso: SAML assertion rejected: NotOnOrAfter expired; idp clock +6m02s"
+  },
+  {
+    "id": "T-029",
+    "truthFixId": "HUMAN-PRORATION",
+    "text": "Charged twice after we upgraded the plan, one renewal invoice and one upgrade invoice.",
+    "logs": "billing: invoice INV-1010 (renewal) + INV-1011 (upgrade immediate) same period; proration=on"
+  },
+  {
+    "id": "T-030",
+    "truthFixId": "KB-EMAIL-DKIM",
+    "text": "Receipts from our domain go straight to the spam folder in Gmail.",
+    "logs": "email: receipts from billing@kawa.co; dkim=none spf=softfail"
+  },
+  {
+    "id": "T-031",
+    "truthFixId": "HUMAN-PDF-FONT",
+    "text": "Invoice PDF shows blank pages for a client with Polish letters in the company name.",
+    "logs": "pdf-render: glyph missing for U+0105; font=Helvetica-Base"
+  },
+  {
+    "id": "T-032",
+    "truthFixId": "KB-CSV-TZ",
+    "text": "CSV import of contracts puts every date one day earlier than in the file.",
+    "logs": "import: date '2026-10-01' parsed 2026-10-01T00:00Z shown 2026-09-30 tz=America/Denver"
+  },
+  {
+    "id": "T-033",
+    "truthFixId": "KB-VAT-REVERSE",
+    "text": "No VAT shown on the invoice for an EU business with a valid VAT number.",
+    "logs": "tax: customer cus_131 vat_id=null b2b=false reverse_charge=off"
+  },
+  {
+    "id": "T-034",
+    "truthFixId": "KB-WEBHOOK-SECRET",
+    "text": "After rotating the webhook signing secret our server rejects events with signature mismatch.",
+    "logs": "webhook delivery: 400 from endpoint; signing secret rotated 2026-12-10; verify=fail"
+  },
+  {
+    "id": "T-035",
+    "truthFixId": "HUMAN-IOS-CACHE",
+    "text": "iOS app crash on open after the update, can't use the mobile app at all.",
+    "logs": "mobile: iOS 17.6 crash on launch v4.2.0 OfflineCacheMigrator nil"
+  },
+  {
+    "id": "T-036",
+    "truthFixId": "KB-3DS-WINDOW",
+    "text": "Checkout with Spanish cards fails, the 3DS bank challenge times out before customers finish.",
+    "logs": "gateway: ERR_3DS_CHALLENGE_TIMEOUT after 60s issuer=ES-SANTANDER sca=required"
+  }
+]

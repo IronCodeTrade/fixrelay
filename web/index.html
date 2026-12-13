@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixRelay · shared, human-approved support memory on Meko</title>
+<style>
+:root{--bg:#0b1020;--panel:#131a2e;--panel2:#1a2340;--text:#e7ecf7;--muted:#93a0bd;--line:#26314f;--meko:#5eead4;--silo:#fbbf24;--none:#f87171;--blue:#60a5fa;--violet:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 36px 18px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#0b1020,#13203f)}
+h1{margin:0;font-size:30px;letter-spacing:-.5px}h1 b{color:var(--meko)}.tag{color:var(--muted);margin-top:6px;font-size:16px}
+.meta{color:var(--muted);font-size:12.5px;margin-top:10px}
+main{padding:24px 36px;display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .v{font-size:30px;font-weight:700;color:var(--meko)}.kpi .l{color:var(--muted);font-size:13px}.kpi .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+section h2{margin:0 0 12px;font-size:18px}section h2 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}
+.mode-meko{color:var(--meko);font-weight:600}.mode-silo{color:var(--silo)}.mode-no-memory{color:var(--none)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bars .row{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar{height:18px;border-radius:5px}.bars .num{text-align:right;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.tabs button.on{border-color:var(--meko);color:var(--meko)}
+.tickets{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.tk{border-radius:8px;padding:6px 4px;text-align:center;font-size:11.5px;cursor:pointer;border:2px solid transparent;background:var(--panel2)}
+.tk.sel{border-color:#fff}.tk .a{display:block;color:var(--muted);font-size:10px}
+.p-reused{background:#0f3d3a}.p-tier1-kb{background:#1e3a8a55}.p-specialist{background:#4c1d9555}.p-human{background:#7f1d1d88}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.trace{font-size:13px}.step{display:grid;grid-template-columns:150px 230px 1fr 90px;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.step .ag{font-weight:600}.step .ac{color:var(--blue);font-family:ui-monospace,Menlo,monospace;font-size:12px}.step .n{text-align:right;color:var(--muted);font-size:12px}
+.ag-human{color:#fda4af}.ag-meko{color:var(--meko)}
+.ticket-head{background:var(--panel2);border-radius:10px;padding:10px 14px;margin-bottom:10px}.ticket-head .q{font-size:15px}.ticket-head .r{color:var(--muted);font-size:13px;margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;margin-left:6px;border:1px solid var(--line)}
+.b-prom{border-color:var(--violet);color:var(--violet)}.b-rej{border-color:var(--none);color:var(--none)}.b-ok{border-color:var(--meko);color:var(--meko)}
+.arch{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;font-size:13px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1;min-width:150px}.box b{display:block;margin-bottom:4px}
+.box.meko{border-color:var(--meko)}.arrow{align-self:center;color:var(--muted);font-size:20px}
+footer{color:var(--muted);font-size:12px;padding:0 36px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fix<b>Relay</b> · if one agent fixed it yesterday, every agent knows it today</h1>
+  <div class="tag">A multi-agent support desk whose <b>human-approved</b> fixes live in <b>Meko</b> shared memory, so a fix learned once is reused by every agent.</div>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <section id="arch">
+    <h2>How it works<small>triage → tier-1 agents → specialist → human expert, with a human review gate in front of shared memory</small></h2>
+    <div class="arch">
+      <div class="box"><b>Triage agent</b>Opens the ticket thread and runs <code>context_search</code> over memory, knowledge and past conversations.</div><div class="arrow">→</div>
+      <div class="box"><b>3 tier-1 agents</b>Reuse an approved fix if one matches. Otherwise read only the relevant knowledge chunks.</div><div class="arrow">→</div>
+      <div class="box"><b>Specialist agent</b>Adds logs and retries, never repeating a fix a human already rejected.</div><div class="arrow">→</div>
+      <div class="box"><b>Human expert</b>Writes the fix when the docs have none. That fix flows back into memory.</div><div class="arrow">→</div>
+      <div class="box meko"><b>Human review gate → Meko</b>Approved fixes are saved with <code>memory_add</code> and reports with <code>artifact_put</code>. Rejected ones go to a separate review datapack. Fixes reused twice are promoted to Learnings.</div>
+    </div>
+  </section>
+  <div class="grid2">
+    <section><h2>Tokens per ticket<small>same 36 tickets, same agents</small></h2><div class="bars" id="barTokens"></div></section>
+    <section><h2>Human minutes<small>reviews (2 min) + expert escalations (20 min)</small></h2><div class="bars" id="barHuman"></div></section>
+  </div>
+  <section><h2>Benchmark<small>first-time vs repeat tickets</small></h2><div id="table"></div></section>
+  <section id="ticketsSec">
+    <h2>Tickets<small>click a ticket to open its decision trace</small></h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="tickets" id="tickets"></div>
+    <div class="legend"><span><i class="p-reused"></i>reused an approved fix</span><span><i class="p-tier1-kb"></i>tier-1 solved from docs</span><span><i class="p-specialist"></i>specialist solved</span><span><i class="p-human"></i>human expert needed</span></div>
+  </section>
+  <section id="traceSec"><h2>Decision trace<small id="traceSub"></small></h2><div id="trace" class="trace"></div></section>
+  <section id="ledgerSec"><h2>Shared memory ledger<small>what the agents learned together, in the Meko support datapack</small></h2><div id="ledger"></div></section>
+</main>
+<footer id="foot"></footer>
+<script>
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(n)=>Number(n).toLocaleString("en-US");
+let D, mode="meko", sel="T-014";
+fetch("data/run.json").then(r=>r.json()).then(d=>{D=d;
+  const h=location.hash.slice(1); if(h){const [m,t]=h.split(":"); if(D.results[m]){mode=m; if(t) sel=t;} else if(/^T-/.test(h)) sel=h;}
+  render();});
+function S(m){return D.summaries.find(s=>s.mode===m)}
+function render(){
+  const n=S("no-memory"), s=S("silo"), m=S("meko");
+  $("meta").textContent=`Run ${D.runId} · ${D.tickets.length} synthetic tickets (10 issue types, 26 repeats) · reasoner: ${D.reasoner} · reviewer: ${D.reviewer} · Meko calls: ${D.meko?fmt(D.meko.mekoCalls):"-"} (avg ${D.meko?D.meko.mekoCallMsAvg:"-"} ms, local)`;
+  const pct=(a,b)=>Math.round((1-a/b)*100);
+  $("kpis").innerHTML=[
+    [pct(m.all.tokens,n.all.tokens)+"%","fewer LLM tokens than no memory",`${fmt(n.all.tokens)} → ${fmt(m.all.tokens)} tokens`],
+    [n.all.humanEscalations+" → "+m.all.humanEscalations,"human expert escalations","each undocumented issue reaches a human once"],
+    [m.repeat.tokensPerTicket+" tok","per repeat ticket with Meko",`vs ${fmt(n.repeat.tokensPerTicket)} with no memory, ${fmt(s.repeat.tokensPerTicket)} siloed`],
+    [m.crossAgentReuse+" / "+m.reused,"reuses learned by a different agent",`siloed agents: ${s.crossAgentReuse} of ${s.reused}`]
+  ].map(([v,l,x])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${x}</div></div>`).join("");
+  const bars=(el,get,unit)=>{const ms=["no-memory","silo","meko"];const mx=Math.max(...ms.map(k=>get(S(k))));
+    $(el).innerHTML=ms.map(k=>`<div class="row"><span class="mode-${k}">${k}</span><div class="bar" style="width:${Math.max(2,get(S(k))/mx*100)}%;background:var(--${k==="no-memory"?"none":k})"></div><span class="num">${fmt(get(S(k)))} ${unit}</span></div>`).join("");};
+  bars("barTokens",x=>x.all.tokensPerTicket,"tok"); bars("barHuman",x=>x.all.humanMinutes,"min");
+  $("table").innerHTML=`<table><tr><th>Mode</th><th>Tokens total</th><th>Tokens / first-time</th><th>Tokens / repeat</th><th>Work steps / repeat</th><th>Meko calls / ticket</th><th>Human escalations</th><th>Human reviews</th><th>Handling time (modeled)</th><th>Accuracy</th></tr>`+
+    D.summaries.map(x=>`<tr><td class="mode-${x.mode}">${x.mode}</td><td>${fmt(x.all.tokens)}</td><td>${fmt(x.firstTime.tokensPerTicket)}</td><td>${fmt(x.repeat.tokensPerTicket)}</td><td>${x.repeat.stepsPerTicket}</td><td>${x.all.mekoCallsPerTicket}</td><td>${x.all.humanEscalations}</td><td>${x.all.humanReviews}</td><td>${x.all.modeledMinutes} min</td><td>${Math.round(x.all.accuracy*100)}%</td></tr>`).join("")+"</table>";
+  $("tabs").innerHTML=["no-memory","silo","meko"].map(k=>`<button class="${k===mode?"on":""}" onclick="mode='${k}';render()">${k==="meko"?"Meko shared memory":k==="silo"?"Siloed agent memory":"No memory"}</button>`).join("");
+  $("tickets").innerHTML=D.results[mode].map(r=>`<div class="tk p-${r.path} ${r.ticketId===sel?"sel":""}" title="${esc(r.text)}" onclick="sel='${r.ticketId}';render()">${r.ticketId}<span class="a">${r.agent.replace("tier1-","")}${r.path==="reused"?" ↺":""}</span></div>`).join("");
+  const r=D.results[mode].find(x=>x.ticketId===sel)||D.results[mode][0];
+  $("traceSub").textContent=`${r.ticketId} · ${mode} · ${fmt(r.tokensIn+r.tokensOut)} tokens · ${r.llmCalls} LLM calls · ${r.humanMinutes} human min`;
+  const reuse=r.reused?`<span class="badge b-ok">reused ${esc(r.reused.fixId)} learned by ${esc(r.reused.learnedBy)} on ${esc(r.reused.firstTicket)} (via ${r.reused.via})</span>`:"";
+  $("trace").innerHTML=`<div class="ticket-head"><div class="q">“${esc(r.text)}”</div><div class="r">Final fix: <b>${esc(r.finalFixId)}</b> ${r.correct?'<span class="badge b-ok">correct</span>':'<span class="badge b-rej">wrong</span>'} ${reuse}<br>Reply: ${esc(r.reply)}</div></div>`+
+    r.trace.map(s=>`<div class="step"><span class="ag ${s.agent.startsWith("human")?"ag-human":""}">${esc(s.agent)}</span><span class="ac ${s.action.startsWith("meko")?"ag-meko":""}">${esc(s.action)}</span><span>${esc(s.detail)}</span><span class="n">${s.tokens?fmt(s.tokens)+" tok":""}${s.ms!=null?s.ms+" ms":""}</span></div>`).join("");
+  if(D.meko){
+    const L=D.meko.ledger;
+    $("ledger").innerHTML=`<table><tr><th>Approved fix</th><th>Source</th><th>Learned by</th><th>First ticket</th><th>Approved by</th><th>Reused by</th><th>Status</th></tr>`+
+    L.map(e=>`<tr><td>${esc(e.fixId)}<br><small style="color:var(--muted)">${esc(e.title)}</small></td><td>${e.source==="human"?"human expert":"knowledge base"}</td><td>${esc(e.learnedBy)}</td><td>${esc(e.firstTicket)}</td><td>${esc(e.approvedBy)}</td><td>${e.reuses.map(u=>esc(u.agent.replace("tier1-",""))+" ("+u.ticket+")").join(", ")||"-"}</td><td>${e.promoted?'<span class="badge b-prom">promoted to Learnings</span>':'<span class="badge b-ok">shared memory</span>'}</td></tr>`).join("")+
+    D.meko.rejected.map(x=>`<tr><td>${esc(x.fixId)}</td><td>knowledge base</td><td colspan="4">proposed on ${x.ticket}, <b>rejected by the human lead</b>, kept out of shared memory (stored in the review datapack)</td><td><span class="badge b-rej">rejected</span></td></tr>`).join("")+"</table>";
+  }
+  $("foot").innerHTML="Data: synthetic tickets and a fictional product (Nimbus). Handling time is modeled: 1 s per LLM call + 0.4 s per 1k prompt tokens, 0.3 s per external tool call, measured latency for Meko calls, 2 min per human review, 20 min per human expert escalation. Token counts come from the exact prompts each agent builds (4 characters ≈ 1 token).";
+  location.hash=mode+":"+sel;
+}
+</script>
+</body>
+</html>
