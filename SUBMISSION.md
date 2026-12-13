@@ -7,7 +7,7 @@ Paste-ready text. Fields follow the Submission Guide on the challenge page. Plac
 - **Tagline:** If one agent fixed it yesterday, every agent knows it today, once a human approved the fix.
 - **Video URL (under 5 min):** <YouTube or Vimeo link to deliverables/fixrelay-demo.mp4, 2:34>
 - **Presentation:** upload `deliverables/FixRelay-presentation.pdf` (12 slides; the .pptx with speaker notes is also there)
-- **Demo link:** <https://fixrelay.vercel.app> (static dashboard replaying a real run's traces), plus "run it locally in 3 commands" from the README
+- **Demo link:** <https://fixrelay-demo.vercel.app> (static dashboard replaying a real run's traces), plus "run it locally in 3 commands" from the README
 - **Repository URL:** <https://github.com/IronCodeTrade/fixrelay>
 - **Documentation:** the README covers architecture, Meko usage, setup, methodology and metrics
 

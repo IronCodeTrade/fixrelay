@@ -1,5 +1,7 @@
 # FixRelay: shared, human-approved support memory on Meko
 
+**Live demo:** https://fixrelay-demo.vercel.app
+
 > **If one agent fixed it yesterday, every agent knows it today, once a human approved the fix.**
 
 FixRelay is a multi-agent customer-support desk built for **ContextCon: Remember Everything** (theme: *Agentic support*). A triage agent, three tier-1 agents, a specialist and human experts work the same ticket queue. Every fix a human approves goes into one **Meko datapack**, and from then on any agent can reuse it. Wrong fixes are stopped at a human review gate and never enter shared memory.
